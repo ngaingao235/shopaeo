@@ -1,0 +1,520 @@
+// ================================================
+// header-footer.scss
+// Header: xanh lục biển (teal)
+// Footer: nâng cấp thiết kế
+// ================================================
+
+// ===== VARIABLES =====
+$teal:          #0d9488;   // xanh lục biển chính
+$teal-dark:     #0f766e;   // hover đậm hơn
+$teal-light:    #ccfbf1;   // nền nhạt cho input focus
+$teal-mid:      #134e4a;   // nền header dưới
+$white:         #ffffff;
+$black:         #111111;
+$text-nav:      #e2e8f0;
+
+$footer-bg:     #0f172a;   // xanh navy rất đậm
+$footer-mid:    #1e293b;   // tầng giữa footer
+$footer-top:    #0d9488;   // teal — dải newsletter
+$accent:        #f5c518;   // vàng điểm nhấn
+$border-dark:   #334155;
+
+$transition: 0.25s ease;
+
+// ===== MIXINS =====
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// ================================================
+// HEADER
+// ================================================
+header {
+    background: linear-gradient(135deg, $teal 0%, $teal-dark 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    height: 76px;
+    box-shadow: 0 2px 12px rgba($teal-dark, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+
+    // Logo
+    .header-left {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+
+        img {
+            width: 80px;
+            height: 85px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+            transition: transform $transition;
+
+            &:hover { transform: scale(1.05); }
+        }
+    }
+
+    // Thanh tìm kiếm
+    .header-mid {
+        flex: 1;
+        max-width: 440px;
+        margin: 0 30px;
+
+        li {
+            padding: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 9px 40px 9px 16px;
+            border: 2px solid rgba($white, 0.25);
+            border-radius: 24px;
+            background: rgba($white, 0.15);
+            color: $white;
+            font-size: 13px;
+            outline: none;
+            backdrop-filter: blur(4px);
+            transition: border-color $transition, background $transition;
+
+            &::placeholder { color: rgba($white, 0.65); }
+
+            &:focus {
+                border-color: rgba($white, 0.7);
+                background: rgba($white, 0.25);
+            }
+        }
+
+        i {
+            position: absolute;
+            right: 14px;
+            font-size: 14px;
+            color: rgba($white, 0.8);
+            pointer-events: none;
+        }
+    }
+
+    // Đăng nhập & Giỏ hàng
+    .header-right {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        .login a,
+        .cart a,
+        .login-link a {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: $white;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1.5px solid rgba($white, 0.3);
+            transition: $transition;
+            white-space: nowrap;
+
+            i { font-size: 14px; }
+
+            &:hover,
+            &.active {
+                background: rgba($white, 0.2);
+                border-color: rgba($white, 0.7);
+            }
+        }
+    }
+}
+
+// NAV — giữ nguyên màu vàng, chỉ thêm border-top để phân cách với header teal
+nav {
+    background-color: #facc15;
+    border-top: 3px solid $teal-dark;
+    z-index: 9999;
+    position: sticky;
+    top: 76px; // bằng chiều cao header mới
+
+    ul {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    ul li {
+        position: relative;
+        padding: 0 12px;
+
+        a {
+            color: $black;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 14px 0;
+            display: inline-block;
+            transition: color $transition;
+
+            &:hover { color: $teal-dark; }
+            &.active {
+                color: $teal-dark;
+                border-bottom: 2px solid $teal-dark;
+            }
+        }
+
+        &:hover .subsp {
+            visibility: visible;
+            top: 40px;
+        }
+    }
+
+    .subsp {
+        position: absolute;
+        visibility: hidden;
+        z-index: 1000;
+        background: $white;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        border-top: 3px solid $teal;
+        border-radius: 0 0 8px 8px;
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            width: 210px;
+            padding: 8px 0;
+
+            li {
+                padding: 0;
+
+                a {
+                    display: block;
+                    padding: 10px 18px;
+                    font-size: 13px;
+                    font-weight: 500;
+                    color: #444;
+                    border-bottom: none;
+
+                    &:hover {
+                        background: $teal-light;
+                        color: $teal-dark;
+                        padding-left: 24px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ================================================
+// FOOTER
+// ================================================
+footer {
+    background: $footer-bg;
+    color: #94a3b8;
+    margin-top: 60px;
+    font-size: 13px;
+
+    // ----- Dải newsletter -----
+    .footer-newsletter {
+        background: linear-gradient(135deg, $teal 0%, $teal-dark 100%);
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+        overflow: hidden;
+
+        // vòng trang trí
+        &::before, &::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba($white, 0.07);
+        }
+        &::before { width: 260px; height: 260px; top: -80px; left: -60px; }
+        &::after  { width: 180px; height: 180px; bottom: -60px; right: -40px; }
+
+        p {
+            font-size: 18px;
+            font-weight: 800;
+            color: $white;
+            margin-bottom: 6px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .newsletter-sub {
+            font-size: 13px;
+            color: rgba($white, 0.75);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-newsletter-form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 22px;
+            position: relative;
+
+            input {
+                width: 300px;
+                padding: 12px 20px;
+                border: 2px solid rgba($white, 0.3);
+                background: rgba($white, 0.15);
+                color: $white;
+                font-size: 13px;
+                border-radius: 28px 0 0 28px;
+                outline: none;
+                backdrop-filter: blur(4px);
+                transition: $transition;
+
+                &::placeholder { color: rgba($white, 0.6); }
+                &:focus { border-color: rgba($white, 0.7); background: rgba($white, 0.25); }
+            }
+
+            button {
+                padding: 12px 24px;
+                background: $accent;
+                color: $black;
+                font-weight: 800;
+                font-size: 13px;
+                border: none;
+                border-radius: 0 28px 28px 0;
+                cursor: pointer;
+                transition: $transition;
+                letter-spacing: 0.5px;
+
+                &:hover { background: darken($accent, 8%); transform: scale(1.03); }
+            }
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+
+            a {
+                color: $white;
+                font-size: 16px;
+                width: 40px;
+                height: 40px;
+                border: 1.5px solid rgba($white, 0.4);
+                border-radius: 50%;
+                @include flex-center;
+                transition: $transition;
+                background: rgba($white, 0.08);
+
+                &:hover {
+                    background: $white;
+                    color: $teal;
+                    border-color: $white;
+                    transform: translateY(-3px);
+                }
+            }
+        }
+    }
+
+    // ----- Grid chính -----
+    .footer-main {
+        display: grid;
+        grid-template-columns: 2fr 1.5fr 2fr 1.5fr;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 50px 20px;
+        border-bottom: 1px solid $border-dark;
+    }
+
+    .footer-col {
+        h4 {
+            color: $white;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 32px;
+                height: 2px;
+                background: $teal;
+                border-radius: 2px;
+            }
+        }
+
+        p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+
+            li {
+                margin-bottom: 10px;
+                color: #64748b;
+                display: flex;
+                align-items: flex-start;
+                gap: 9px;
+                transition: $transition;
+
+                i {
+                    color: $teal;
+                    margin-top: 2px;
+                    min-width: 14px;
+                    font-size: 13px;
+                }
+
+                a {
+                    color: #64748b;
+                    transition: $transition;
+                    font-size: 13px;
+
+                    &:hover {
+                        color: $teal;
+                        padding-left: 4px;
+                    }
+                }
+
+                &:hover { color: #94a3b8; }
+            }
+        }
+    }
+
+    .footer-address {
+        ul li {
+            align-items: flex-start;
+
+            div {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+
+                strong {
+                    color: $white;
+                    font-size: 13px;
+
+                    a {
+                        color: $white;
+                        font-weight: 700;
+                        &:hover { color: $teal; padding-left: 0; }
+                    }
+                }
+                span { color: #64748b; font-size: 12px; line-height: 1.5; }
+            }
+        }
+    }
+
+    // ----- Thanh toán -----
+    .footer-payment {
+        .payment-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pay-badge {
+            background: $footer-mid;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid $border-dark;
+            letter-spacing: 0.5px;
+            transition: $transition;
+            cursor: default;
+
+            &:hover {
+                background: $teal;
+                color: $white;
+                border-color: $teal;
+            }
+        }
+    }
+
+    // ----- Copyright -----
+    .footer-bottom {
+        @include flex-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 18px 20px;
+        font-size: 12px;
+        color: #475569;
+
+        p { margin: 0; }
+
+        // Nếu muốn thêm logo nhỏ bên phải thì đặt vào đây
+        &::after {
+            content: '© 2025 Shop Áo Khoác';
+            font-size: 11px;
+            color: #334155;
+        }
+    }
+}
+
+// ================================================
+// RESPONSIVE
+// ================================================
+@media (max-width: 900px) {
+    header {
+        padding: 0 20px;
+        height: 64px;
+
+        .header-mid { max-width: 260px; margin: 0 16px; }
+    }
+
+    nav { top: 64px; }
+
+    footer .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        padding: 36px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 16px;
+        gap: 10px;
+
+        .header-mid { max-width: 100%; margin: 0; flex: 1 1 100%; order: 3; }
+        .header-left { order: 1; }
+        .header-right { order: 2; }
+    }
+
+    nav { top: 0; }
+
+    footer .footer-main { grid-template-columns: 1fr; }
+
+    footer .footer-newsletter .footer-newsletter-form {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+
+        input { border-radius: 24px; width: 260px; }
+        button { border-radius: 24px; width: 260px; }
+    }
+}

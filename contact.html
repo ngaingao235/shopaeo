@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/54f0cb7e4a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header-footer.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <title>Liên Hệ - Shop Áo Khoác</title>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-left">
+        <img src="images/370c84f6-de0d-4b49-b27d-9a3c527720cb.png" width="60" height="70">
+    </div>
+    <div class="header-mid">
+        <div class="search-wrap">
+            <input type="text" placeholder="Tìm kiếm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="login">
+            <a href="login.html"><i class="fas fa-user"></i> Đăng nhập</a>
+        </div>
+        <div class="cart">
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a>
+        </div>
+    </div>
+</header>
+<!-- NAV -->
+<nav>
+    <div class="container">
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="">Sản phẩm <i class="fas fa-sort-down"></i></a>
+                <div class="subsp">
+                    <ul>
+                        <li><a href="products.html">Áo khoác nam có mũ</a></li>
+                        <li><a href="products1.html">Áo khoác nam không mũ</a></li>
+                        <li><a href="products2.html">Áo khoác nữ có mũ</a></li>
+                        <li><a href="products3.html">Áo khoác nữ không có mũ</a></li>
+                        <li><a href="products4.html">Áo khoác dành cho trẻ</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="contact.html" class="active">Liên hệ</a></li>
+            <li><a href="">Tin tức</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <div class="container">
+        <a href="index.html">Trang chủ</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Liên hệ</span>
+    </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-heading">
+            <h1>LIÊN HỆ</h1>
+            <p>Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn</p>
+        </div>
+
+        <div class="contact-wrapper">
+
+            <!-- THÔNG TIN LIÊN HỆ -->
+            <div class="contact-info">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="info-text">
+                        <h4>Địa chỉ</h4>
+                        <p>180 Cao Lỗ, Phường 4, Quận 8, TP. Hồ Chí Minh</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div class="info-text">
+                        <h4>Điện thoại</h4>
+                        <p>0792588576</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-text">
+                        <h4>Email</h4>
+                        <p>dh52300398@student.stu.edu.vn</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-text">
+                        <h4>Giờ mở cửa</h4>
+                        <p>12:30 – 22:00 (Thứ 2 – Chủ nhật)</p>
+                    </div>
+                </div>
+
+                <!-- Social -->
+                <div class="contact-social">
+                    <h4>Theo dõi chúng tôi</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Bản đồ -->
+                <div class="contact-map">
+                    <iframe
+                        src="https://www.google.com/maps?ll=10.737997,106.677832&z=15&t=m&hl=vi&gl=US&mapclient=embed&cid=7443694984126902933&output=embed"
+                        width="100%" height="220"
+                        style="border:0; border-radius:10px;"
+                        allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- FORM LIÊN HỆ -->
+            <div class="contact-form-wrap">
+                <h3>Gửi lời nhắn cho chúng tôi</h3>
+                <div id="successMsg" class="success-msg" style="display:none;">
+                    <i class="fas fa-check-circle"></i> Gửi thông tin thành công!
+                </div>
+                <div class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Họ và tên <span>*</span></label>
+                            <input type="text" id="name" placeholder="Nhập họ và tên...">
+                        </div>
+                        <div class="form-group">
+                            <label>Số điện thoại <span>*</span></label>
+                            <input type="tel" id="phone" placeholder="Nhập số điện thoại...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span>*</span></label>
+                        <input type="email" id="email" placeholder="Nhập email của bạn...">
+                    </div>
+                    <div class="form-group">
+                        <label>Tiêu đề</label>
+                        <input type="text" id="subject" placeholder="Nhập tiêu đề...">
+                    </div>
+                    <div class="form-group">
+                        <label>Lời nhắn <span>*</span></label>
+                        <textarea id="message" rows="5" placeholder="Nhập lời nhắn của bạn..."></textarea>
+                    </div>
+                    <button class="btn-send" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i> Gửi lời nhắn
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-newsletter">
+        <p>Đăng ký nhận tin ưu đãi</p>
+        <div class="footer-newsletter-form">
+            <input type="email" placeholder="Nhập email của bạn...">
+            <button>Đăng ký</button>
+        </div>
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+
+    <div class="footer-main">
+        <div class="footer-col footer-about">
+            <h4>GIỚI THIỆU</h4>
+            <p>Chuỗi Phân Phối Áo khoác Nam &amp; Nữ Chất Lượng Cao</p>
+            <ul>
+                <li><i class="fas fa-phone"></i> 0792588576</li>
+                <li><i class="fas fa-envelope"></i> dh52300398@student.stu.edu.vn</li>
+                <li><i class="fas fa-clock"></i> Giờ mở cửa: 12:30 – 22:00</li>
+                <li><i class="fas fa-comment-dots"></i> Tư vấn phản hồi đến 24:00 (mỗi ngày)</li>
+            </ul>
+        </div>
+        <div class="footer-col footer-policy">
+            <h4>CHÍNH SÁCH</h4>
+            <ul>
+                <li><a href="#">Hướng dẫn đặt hàng</a></li>
+                <li><a href="#">Chính sách giao hàng</a></li>
+                <li><a href="#">Chính sách đổi hàng &amp; bảo hành</a></li>
+                <li><a href="#">Chính sách bảo mật</a></li>
+                <li><a href="#">Chính sách khách hàng thân thiết</a></li>
+                <li><a href="#">Chính sách ưu đãi sinh nhật</a></li>
+            </ul>
+        </div>
+        <div class="footer-col footer-address">
+            <h4>ĐỊA CHỈ CỬA HÀNG</h4>
+            <ul>
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong><a href="https://www.google.com/maps?ll=10.737997,106.677832&z=15&t=m&hl=vi&gl=US&mapclient=embed&cid=7443694984126902933" target="_blank">Đại học STU</a></strong>
+                        <span>180 Cao Lỗ, Phường 4, Quận 8, TP Hồ Chí Minh</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="footer-col footer-payment">
+            <h4>PHƯƠNG THỨC THANH TOÁN</h4>
+            <div class="payment-icons">
+                <span class="pay-badge">VISA</span>
+                <span class="pay-badge">MasterCard</span>
+                <span class="pay-badge">VNPay</span>
+                <span class="pay-badge">COD</span>
+                <span class="pay-badge">Momo</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Họ và tên: Lê Văn Đạt | MSSV: DH52300498 | Lớp: D23_TH13 | Nhóm 16 Thứ 5 Ca 1</p>
+    </div>
+</footer>
+
+
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Script liên hệ -->
+    <script src="js/contact.js"></script>
+
+
+</body>
+</html>

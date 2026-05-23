@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/54f0cb7e4a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/header-footer.css">
+    <title>Giỏ Hàng - Shop Áo Khoác</title>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-left">
+        <img src="images/370c84f6-de0d-4b49-b27d-9a3c527720cb.png" width="60" height="70">
+    </div>
+    <div class="header-mid">
+        <div class="search-wrap">
+            <input type="text" placeholder="Tìm kiếm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="login">
+            <a href="login.html"><i class="fas fa-user"></i> Đăng nhập</a>
+        </div>
+        <div class="cart">
+            <a href="cart.html" class="active"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a>
+        </div>
+    </div>
+</header>
+<!-- NAV -->
+<nav>
+    <div class="container">
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="products.html">Sản phẩm <i class="fas fa-sort-down"></i></a>
+                <div class="subsp">
+                    <ul>
+                        <li><a href="">Áo khoác nam có mũ</a></li>
+                        <li><a href="">Áo khoác nam không mũ</a></li>
+                        <li><a href="">Áo khoác nữ có mũ</a></li>
+                        <li><a href="">Áo khoác nữ không có mũ</a></li>
+                        <li><a href="">Áo khoác dành cho trẻ</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="">Tin tức</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <div class="container">
+        <a href="index.html">Trang chủ</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Giỏ hàng</span>
+    </div>
+</div>
+
+<!-- CART SECTION -->
+<section class="cart-section">
+    <div class="container">
+        <h1 class="cart-title">GIỎ HÀNG CỦA BẠN</h1>
+
+        <div class="cart-wrapper" id="cartWrapper">
+
+            <!-- BẢNG SẢN PHẨM -->
+            <div class="cart-left">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th class="col-product">Sản phẩm</th>
+                            <th class="col-price">Đơn giá</th>
+                            <th class="col-qty">Số lượng</th>
+                            <th class="col-total">Thành tiền</th>
+                            <th class="col-action"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartBody">
+                        <!-- Render bởi cart.js -->
+                    </tbody>
+                </table>
+
+                <div class="cart-actions">
+                    <a href="index.html" class="btn-continue">
+                        <i class="fas fa-arrow-left"></i> Tiếp tục mua sắm
+                    </a>
+                    <button class="btn-clear" onclick="clearCart()">
+                        <i class="fas fa-trash"></i> Xoá tất cả
+                    </button>
+                </div>
+            </div>
+
+            <!-- TỔNG ĐƠN HÀNG -->
+            <div class="cart-right">
+                <div class="cart-summary">
+                    <h3>Tổng đơn hàng</h3>
+
+                    <div class="summary-row">
+                        <span>Tạm tính</span>
+                        <span id="subtotal">0đ</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Phí vận chuyển</span>
+                        <span id="shipping">Miễn phí</span>
+                    </div>
+
+                    <div class="coupon-wrap">
+                        <input type="text" id="couponInput" placeholder="Nhập mã giảm giá...">
+                        <button onclick="applyCoupon()">Áp dụng</button>
+                    </div>
+                    <div class="discount-row" id="discountRow" style="display:none;">
+                        <span>Giảm giá</span>
+                        <span id="discountAmt" style="color:#e53935;">-0đ</span>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Tổng cộng</span>
+                        <span id="grandTotal">0đ</span>
+                    </div>
+
+                    <button class="btn-checkout" onclick="checkout()">
+                        Đặt hàng <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div class="payment-methods">
+                        <span class="pay-badge">VISA</span>
+                        <span class="pay-badge">MasterCard</span>
+                        <span class="pay-badge">VNPay</span>
+                        <span class="pay-badge">COD</span>
+                        <span class="pay-badge">Momo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GIỎ HÀNG TRỐNG -->
+        <div class="cart-empty" id="cartEmpty" style="display:none;">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Giỏ hàng của bạn đang trống</p>
+            <a href="index.html" class="btn-checkout">Mua sắm ngay</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-newsletter">
+        <p>Đăng ký nhận tin ưu đãi</p>
+        <div class="footer-newsletter-form">
+            <input type="email" placeholder="Nhập email của bạn...">
+            <button>Đăng ký</button>
+        </div>
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+    <div class="footer-main">
+        <div class="footer-col footer-about">
+            <h4>GIỚI THIỆU</h4>
+            <p>Chuỗi Phân Phối Áo khoác Nam &amp; Nữ Chất Lượng Cao</p>
+            <ul>
+                <li><i class="fas fa-phone"></i> 0792588576</li>
+                <li><i class="fas fa-envelope"></i> dh52300398@student.stu.edu.vn</li>
+                <li><i class="fas fa-clock"></i> Giờ mở cửa: 12:30 – 22:00</li>
+                <li><i class="fas fa-comment-dots"></i> Tư vấn phản hồi đến 24:00 (mỗi ngày)</li>
+            </ul>
+        </div>
+        <div class="footer-col footer-policy">
+            <h4>CHÍNH SÁCH</h4>
+            <ul>
+                <li><a href="#">Hướng dẫn đặt hàng</a></li>
+                <li><a href="#">Chính sách giao hàng</a></li>
+                <li><a href="#">Chính sách đổi hàng &amp; bảo hành</a></li>
+                <li><a href="#">Chính sách bảo mật</a></li>
+                <li><a href="#">Chính sách khách hàng thân thiết</a></li>
+                <li><a href="#">Chính sách ưu đãi sinh nhật</a></li>
+            </ul>
+        </div>
+        <div class="footer-col footer-address">
+            <h4>ĐỊA CHỈ CỬA HÀNG</h4>
+            <ul>
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong><a href="https://www.google.com/maps?ll=10.737997,106.677832&z=15&t=m&hl=vi&gl=US&mapclient=embed&cid=7443694984126902933" target="_blank">Đại học STU</a></strong>
+                        <span>180 Cao Lỗ, Phường 4, Quận 8, TP Hồ Chí Minh</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="footer-col footer-payment">
+            <h4>PHƯƠNG THỨC THANH TOÁN</h4>
+            <div class="payment-icons">
+                <span class="pay-badge">VISA</span>
+                <span class="pay-badge">MasterCard</span>
+                <span class="pay-badge">VNPay</span>
+                <span class="pay-badge">COD</span>
+                <span class="pay-badge">Momo</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>Họ và tên: Lê Văn Đạt | MSSV: DH52300498 | Lớp: D23_TH13 | Nhóm 16 Thứ 5 Ca 1</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/cart.js"></script>
+
+</body>
+</html>

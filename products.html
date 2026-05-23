@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/54f0cb7e4a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header-footer.css">
+    <link rel="stylesheet" href="css/products.css">
+    <title>Sản Phẩm - Shop Áo Khoác</title>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <img src="images/370c84f6-de0d-4b49-b27d-9a3c527720cb.png" width="60" height="70">
+    </div>
+    <div class="header-mid">
+        <div class="search-wrap">
+            <input type="text" placeholder="Tìm kiếm" id="searchInput" oninput="filterProducts()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="login"><a href="login.html"><i class="fas fa-user"></i> Đăng nhập</a></div>
+        <div class="cart"><a href="cart.html"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a></div>
+    </div>
+</header>
+<nav>
+    <div class="container">
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="products.html" class="active">Sản phẩm <i class="fas fa-sort-down"></i></a>
+                <div class="subsp"><ul>
+                    <li><a href="products.html">Áo khoác nam có mũ</a></li>
+                    <li><a href="products1.html">Áo khoác nam không mũ</a></li>
+                    <li><a href="products2.html">Áo khoác nữ có mũ</a></li>
+                    <li><a href="products3.html">Áo khoác nữ không mũ</a></li>
+                    <li><a href="products4.html">Áo khoác dành cho trẻ</a></li>
+                </ul></div>
+            </li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="">Tin tức</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="breadcrumb">
+    <div class="container">
+        <a href="index.html">Trang chủ</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Sản phẩm</span>
+    </div>
+</div>
+
+<div class="products-page">
+    <div class="container">
+        <div class="products-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+                <div class="sidebar-inner">
+                    <div class="filter-block">
+                        <h4 class="filter-title">DANH MỤC</h4>
+                        <ul class="filter-list">
+                            <li class="active" data-cat="all"><span>Tất cả sản phẩm</span><em>8</em></li>
+                            <li data-cat="nam-co-mu"><span>Áo khoác nam có mũ</span><em>2</em></li>
+                            <li data-cat="nam-khong-mu"><span>Áo khoác nam không mũ</span><em>2</em></li>
+                            <li data-cat="nu-co-mu"><span>Áo khoác nữ có mũ</span><em>2</em></li>
+                            <li data-cat="nu-khong-mu"><span>Áo khoác nữ không mũ</span><em>2</em></li>
+                        </ul>
+                    </div>
+                    <div class="filter-block">
+                        <h4 class="filter-title">GIÁ</h4>
+                        <ul class="filter-list">
+                            <li class="active" data-price="all">Tất cả mức giá</li>
+                            <li data-price="0-500">Dưới 500k</li>
+                            <li data-price="500-700">500k – 700k</li>
+                            <li data-price="700-900">700k – 900k</li>
+                            <li data-price="900-9999">Trên 900k</li>
+                        </ul>
+                    </div>
+                    <div class="filter-block">
+                        <h4 class="filter-title">SIZE</h4>
+                        <div class="size-list">
+                            <span class="size-btn active" data-size="all">Tất cả</span>
+                            <span class="size-btn" data-size="S">S</span>
+                            <span class="size-btn" data-size="M">M</span>
+                            <span class="size-btn" data-size="L">L</span>
+                            <span class="size-btn" data-size="XL">XL</span>
+                            <span class="size-btn" data-size="XXL">XXL</span>
+                        </div>
+                    </div>
+                    <button class="btn-reset-filter" onclick="resetFilter()">
+                        <i class="fas fa-times"></i> Xoá bộ lọc
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN -->
+            <div class="products-main">
+                <div class="products-header">
+                    <div class="products-heading">
+                        <h1>ÁO KHOÁC</h1>
+                        <p id="productCount">Hiển thị 8 sản phẩm</p>
+                    </div>
+                    <div class="products-controls">
+                        <button class="btn-filter-mobile" onclick="toggleSidebar()">
+                            <i class="fas fa-filter"></i> Lọc
+                        </button>
+                        <div class="sort-wrap">
+                            <select id="sortSelect" onchange="sortProducts()">
+                                <option value="default">Nổi bật</option>
+                                <option value="price-asc">Giá tăng dần</option>
+                                <option value="price-desc">Giá giảm dần</option>
+                                <option value="name-az">Tên A–Z</option>
+                                <option value="discount">Khuyến mãi nhiều nhất</option>
+                            </select>
+                        </div>
+                        <div class="view-toggle">
+                            <button class="view-btn active" onclick="setView(4)" title="4 cột"><i class="fas fa-th"></i></button>
+                            <button class="view-btn" onclick="setView(2)" title="2 cột"><i class="fas fa-th-large"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sp-grid col-4" id="spGrid">
+
+                    <div class="sp-item" data-cat="nam-co-mu" data-price="500" data-name="Áo khoác nam có mũ Basic" data-discount="20">
+                        <div class="sp-top">
+                            <img src="images/898.jpg" alt="Áo khoác nam có mũ Basic" onerror="this.src='https://placehold.co/300x360?text=SP'">
+                            <span class="sp-badge badge-new">Hàng Mới</span>
+                            <span class="sp-discount">-20%</span>
+                            <div class="sp-actions">
+                                <button class="sp-quick" onclick="quickView(this)" title="Xem nhanh"><i class="fas fa-eye"></i></button>
+                                <button class="sp-wish" title="Yêu thích"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-info">
+                            <a href="#" class="sp-name">Áo khoác nam có mũ Basic</a>
+                            <div class="sp-sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+                            <div class="sp-bottom">
+                                <div class="sp-prices"><span class="sp-price-old">625k</span><span class="sp-price">500k</span></div>
+                                <button class="sp-add-cart" onclick="addToCartSP('Áo khoác nam có mũ Basic','500k')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sp-item" data-cat="nam-co-mu" data-price="650" data-name="Áo Khoác Gió Active Nam ICONDENIM Airflex Gọn Nhẹ Linh Hoạt" data-discount="15">
+                        <div class="sp-top">
+                            <img src="images/080.jpg" alt="Áo Khoác Gió Active Nam ICONDENIM Airflex Gọn Nhẹ Linh Hoạt" onerror="this.src='https://placehold.co/300x360?text=SP'">
+                            <span class="sp-badge badge-new">Hàng Mới</span>
+                            <span class="sp-discount">-15%</span>
+                            <div class="sp-actions">
+                                <button class="sp-quick" onclick="quickView(this)" title="Xem nhanh"><i class="fas fa-eye"></i></button>
+                                <button class="sp-wish" title="Yêu thích"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-info">
+                            <a href="#" class="sp-name">Áo Khoác Gió Active Nam ICONDENIM Airflex Gọn Nhẹ Linh Hoạt</a>
+                            <div class="sp-sizes"><span>M</span><span>L</span><span>XL</span><span>XXL</span></div>
+                            <div class="sp-bottom">
+                                <div class="sp-prices"><span class="sp-price-old">765k</span><span class="sp-price">650k</span></div>
+                                <button class="sp-add-cart" onclick="addToCartSP('Áo Khoác Gió Active Nam ICONDENIM Airflex Gọn Nhẹ Linh Hoạt','650k')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sp-item" data-cat="nam-co-mu" data-price="400" data-name="Áo khoác chống nắng nam - Helium 100 xanh đen" data-discount="10">
+                        <div class="sp-top">
+                            <img src="images/000.avif" alt="Áo khoác chống nắng nam - Helium 100 xanh đen" onerror="this.src='https://placehold.co/300x360?text=SP'">
+                            <span class="sp-badge badge-new">Hàng Mới</span>
+                            <span class="sp-discount">-10%</span>
+                            <div class="sp-actions">
+                                <button class="sp-quick" onclick="quickView(this)" title="Xem nhanh"><i class="fas fa-eye"></i></button>
+                                <button class="sp-wish" title="Yêu thích"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-info">
+                            <a href="#" class="sp-name">Áo khoác chống nắng nam - Helium 100 xanh đen</a>
+                            <div class="sp-sizes"><span>S</span><span>M</span><span>L</span></div>
+                            <div class="sp-bottom">
+                                <div class="sp-prices"><span class="sp-price-old">444k</span><span class="sp-price">400k</span></div>
+                                <button class="sp-add-cart" onclick="addToCartSP('Áo khoác chống nắng nam - Helium 100 xanh đen','400k')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sp-item" data-cat="nam-co-mu" data-price="480" data-name="Esea Áo Khoác Hai Mảnh Có Mũ" data-discount="0">
+                        <div class="sp-top">
+                            <img src="images/200.jpg" alt="Áo khoác nam không mũ Classic" onerror="this.src='https://placehold.co/300x360?text=SP'">
+                            <div class="sp-actions">
+                                <button class="sp-quick" onclick="quickView(this)" title="Xem nhanh"><i class="fas fa-eye"></i></button>
+                                <button class="sp-wish" title="Yêu thích"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-info">
+                            <a href="#" class="sp-name">Áo khoác nam 3 lớp có mũ trùm đầu HTS</a>
+                            <div class="sp-sizes"><span>M</span><span>L</span><span>XL</span></div>
+                            <div class="sp-bottom">
+                                <div class="sp-prices"><span class="sp-price">480k</span></div>
+                                <button class="sp-add-cart" onclick="addToCartSP('Áo khoác nam 3 lớp có mũ trùm đầu HTS','480k')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sp-item" data-cat="nam-co-mu" data-price="890" data-name="Áo Khoác Nam ICONDENIM Stormline" data-discount="15">
+                        <div class="sp-top">
+                            <img src="images/1234.jpg" alt="Áo khoác nữ có mũ Luxury" onerror="this.src='https://placehold.co/300x360?text=SP'">
+                            <span class="sp-badge badge-hot">Hot</span>
+                            <span class="sp-discount">-15%</span>
+                            <div class="sp-actions">
+                                <button class="sp-quick" onclick="quickView(this)" title="Xem nhanh"><i class="fas fa-eye"></i></button>
+                                <button class="sp-wish" title="Yêu thích"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-info">
+                            <a href="#" class="sp-name">Áo Khoác Nam ICONDENIM Stormline Luxury</a>
+                            <div class="sp-sizes"><span>S</span><span>M</span><span>L</span></div>
+                            <div class="sp-bottom">
+                                <div class="sp-prices"><span class="sp-price-old">1.047k</span><span class="sp-price">890k</span></div>
+                                <button class="sp-add-cart" onclick="addToCartSP('Áo Khoác Nam ICONDENIM Stormline','890k')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sp-item" data-cat="nam-co-mu" data-price="750" data-name="Áo Khoác Parka Có Mũ Trùm Đầu Essentials Nam" data-discount="10">
+                        <div class="sp-top">
+                            <img src="images/789.jpg" alt="Áo Khoác Parka Có Mũ Trùm Đầu Essentials Nam" onerror="this.src='https://placehold.co/300x360?text=SP'">
+                            <span class="sp-badge badge-new">Hàng Mới</span>
+                            <span class="sp-discount">-10%</span>
+                            <div class="sp-actions">
+                                <button class="sp-quick" onclick="quickView(this)" title="Xem nhanh"><i class="fas fa-eye"></i></button>
+                                <button class="sp-wish" title="Yêu thích"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-info">
+                            <a href="#" class="sp-name">Áo Khoác Parka Có Mũ Trùm Đầu Essentials Nam</a>
+                            <div class="sp-sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+                            <div class="sp-bottom">
+                                <div class="sp-prices"><span class="sp-price-old">833k</span><span class="sp-price">750k</span></div>
+                                <button class="sp-add-cart" onclick="addToCartSP('Áo Khoác Parka Có Mũ Trùm Đầu Essentials Nam','750k')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sp-item" data-cat="nam-co-mu" data-price="699" data-name="Áo Khoác Nike Therma Fleece Full-Zip Hoodie 874456-455" data-discount="6">
+                        <div class="sp-top">
+                            <img src="images/800.webp" alt="Áo khoác nữ không mũ Elegant" onerror="this.src='https://placehold.co/300x360?text=SP'">
+                            <span class="sp-discount">-6%</span>
+                            <div class="sp-actions">
+                                <button class="sp-quick" onclick="quickView(this)" title="Xem nhanh"><i class="fas fa-eye"></i></button>
+                                <button class="sp-wish" title="Yêu thích"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-info">
+                            <a href="#" class="sp-name">Áo Khoác Nike Therma Fleece Full-Zip Hoodie 874456-455</a>
+                            <div class="sp-sizes"><span>S</span><span>M</span><span>L</span></div>
+                            <div class="sp-bottom">
+                                <div class="sp-prices"><span class="sp-price-old">744k</span><span class="sp-price">699k</span></div>
+                                <button class="sp-add-cart" onclick="addToCartSP('Áo Khoác Nike Therma Fleece Full-Zip Hoodie 874456-455','699k')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sp-item" data-cat="nam-co-mu" data-price="580" data-name="Áo Khoác Nam Hoodie Zip ICONDENIM" data-discount="8">
+                        <div class="sp-top">
+                            <img src="images/98.jpg" alt="Áo Khoác Nam Hoodie Zip ICONDENIM" onerror="this.src='https://placehold.co/300x360?text=SP'">
+                            <span class="sp-badge badge-sale">Sale</span>
+                            <span class="sp-discount">-8%</span>
+                            <div class="sp-actions">
+                                <button class="sp-quick" onclick="quickView(this)" title="Xem nhanh"><i class="fas fa-eye"></i></button>
+                                <button class="sp-wish" title="Yêu thích"><i class="far fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="sp-info">
+                            <a href="#" class="sp-name">Áo Khoác Nam Hoodie Zip ICONDENIM</a>
+                            <div class="sp-sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+                            <div class="sp-bottom">
+                                <div class="sp-prices"><span class="sp-price-old">630k</span><span class="sp-price">580k</span></div>
+                                <button class="sp-add-cart" onclick="addToCartSP('Áo Khoác Nam Hoodie Zip ICONDENIM','580k')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="no-results" id="noResults" style="display:none;">
+                    <i class="fas fa-search"></i>
+                    <p>Không tìm thấy sản phẩm phù hợp</p>
+                    <button onclick="resetFilter()">Xoá bộ lọc</button>
+                </div>
+
+                <div class="pagination">
+                    <button class="pg-btn active">1</button>
+                    <button class="pg-btn">2</button>
+                    <button class="pg-btn">3</button>
+                    <button class="pg-btn pg-next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-newsletter">
+        <p>Đăng ký nhận tin ưu đãi</p>
+        <div class="footer-newsletter-form">
+            <input type="email" placeholder="Nhập email của bạn...">
+            <button>Đăng ký</button>
+        </div>
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+    <div class="footer-main">
+        <div class="footer-col footer-about">
+            <h4>GIỚI THIỆU</h4>
+            <p>Chuỗi Phân Phối Áo khoác Nam &amp; Nữ Chất Lượng Cao</p>
+            <ul>
+                <li><i class="fas fa-phone"></i> 0792588576</li>
+                <li><i class="fas fa-envelope"></i> dh52300398@student.stu.edu.vn</li>
+                <li><i class="fas fa-clock"></i> Giờ mở cửa: 12:30 – 22:00</li>
+                <li><i class="fas fa-comment-dots"></i> Tư vấn phản hồi đến 24:00 (mỗi ngày)</li>
+            </ul>
+        </div>
+        <div class="footer-col footer-policy">
+            <h4>CHÍNH SÁCH</h4>
+            <ul>
+                <li><a href="#">Hướng dẫn đặt hàng</a></li>
+                <li><a href="#">Chính sách giao hàng</a></li>
+                <li><a href="#">Chính sách đổi hàng &amp; bảo hành</a></li>
+                <li><a href="#">Chính sách bảo mật</a></li>
+                <li><a href="#">Chính sách khách hàng thân thiết</a></li>
+                <li><a href="#">Chính sách ưu đãi sinh nhật</a></li>
+            </ul>
+        </div>
+        <div class="footer-col footer-address">
+            <h4>ĐỊA CHỈ CỬA HÀNG</h4>
+            <ul>
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong><a href="https://www.google.com/maps?ll=10.737997,106.677832&z=15&t=m&hl=vi&gl=US&mapclient=embed&cid=7443694984126902933" target="_blank">Đại học STU</a></strong>
+                        <span>180 Cao Lỗ, Phường 4, Quận 8, TP Hồ Chí Minh</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="footer-col footer-payment">
+            <h4>PHƯƠNG THỨC THANH TOÁN</h4>
+            <div class="payment-icons">
+                <span class="pay-badge">VISA</span>
+                <span class="pay-badge">MasterCard</span>
+                <span class="pay-badge">VNPay</span>
+                <span class="pay-badge">COD</span>
+                <span class="pay-badge">Momo</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>Họ và tên: Lê Văn Đạt | MSSV: DH52300498 | Lớp: D23_TH13 | Nhóm 16 Thứ 5 Ca 1</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/products.js"></script>
+<script>
+(function(){
+    var btn=document.getElementById('navToggle'),navUl=document.querySelector('nav ul');
+    if(!btn||!navUl)return;
+    btn.addEventListener('click',function(){navUl.classList.toggle('open');var i=btn.querySelector('i');i.classList.toggle('fa-bars');i.classList.toggle('fa-times');});
+    navUl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){navUl.classList.remove('open');var i=btn.querySelector('i');i.classList.add('fa-bars');i.classList.remove('fa-times');});});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+// ========================================
+// login.scss
+// ========================================
+
+// ===== VARIABLES =====
+$primary:        #f5c518;
+$primary-hover:  #e0b010;
+$black:          #111;
+$white:          #fff;
+$text:           #333;
+$text-light:     #555;
+$text-muted:     #777;
+$text-faint:     #bbb;
+$border:         #ddd;
+$error:          #e53935;
+$bg-page:        #f7f7f7;
+$shadow-card:    0 8px 40px rgba(0, 0, 0, 0.12);
+$radius:         6px;
+$radius-lg:      16px;
+$transition:     0.2s ease;
+
+// ===== MIXINS =====
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin input-base {
+    width: 100%;
+    padding: 11px 42px 11px 38px;
+    border: 1px solid $border;
+    border-radius: $radius;
+    font-size: 13px;
+    color: $text;
+    outline: none;
+    transition: border-color $transition, box-shadow $transition;
+    font-family: Arial, Helvetica, sans-serif;
+
+    &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba($primary, 0.15);
+    }
+    &::placeholder { color: $text-faint; }
+}
+
+@mixin btn-base {
+    width: 100%;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: $radius;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: $transition;
+    @include flex-center;
+    gap: 8px;
+}
+
+// ===== BREADCRUMB =====
+.breadcrumb {
+    background: #f5f5f5;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 13px;
+
+    .container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    a { color: $text-light; transition: color $transition; &:hover { color: $black; } }
+    i { font-size: 10px; color: #999; }
+    span { color: $black; font-weight: 600; }
+}
+
+// ===== LOGIN SECTION =====
+.login-section {
+    padding: 50px 20px 70px;
+    background: $bg-page;
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+}
+
+.login-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-card;
+}
+
+// ===== BANNER =====
+.login-banner {
+    background: linear-gradient(145deg, $black 0%, #2c2c2c 60%, $black 100%);
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+
+    .banner-content {
+        position: relative;
+        z-index: 2;
+
+        h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: $white;
+            margin-bottom: 14px;
+            line-height: 1.3;
+
+            span { color: $primary; }
+        }
+
+        p {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+    }
+
+    .banner-features {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #ddd;
+
+            i { color: $primary; font-size: 15px; }
+        }
+    }
+
+    .banner-decoration .circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.06;
+        background: $primary;
+    }
+    .c1 { width: 300px; height: 300px; bottom: -80px; right: -80px; }
+    .c2 { width: 180px; height: 180px; top: -40px; right: 40px; }
+    .c3 { width: 100px; height: 100px; top: 50%; left: -30px; }
+}
+
+// ===== FORM =====
+.login-form-wrap {
+    background: $white;
+    padding: 40px;
+}
+
+// --- Tabs ---
+.auth-tabs {
+    display: flex;
+    margin-bottom: 28px;
+    border-bottom: 2px solid #f0f0f0;
+}
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #999;
+    cursor: pointer;
+    transition: $transition;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+
+    &.active { color: $black; border-bottom-color: $primary; }
+    &:hover:not(.active) { color: $text-light; }
+}
+
+// --- Form chung ---
+.auth-form { display: none; &.active { display: block; } }
+.auth-form h3 { font-size: 20px; font-weight: 700; color: $black; margin-bottom: 22px; }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+
+    label {
+        font-size: 13px;
+        font-weight: 600;
+        color: $text;
+        margin-bottom: 6px;
+        span { color: $error; }
+    }
+}
+
+// Input icon wrapper
+.input-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    > i:first-child {
+        position: absolute;
+        left: 12px;
+        color: #aaa;
+        font-size: 14px;
+        pointer-events: none;
+    }
+
+    input { @include input-base; }
+
+    &.has-error input {
+        border-color: $error;
+        box-shadow: 0 0 0 3px rgba($error, 0.1);
+    }
+}
+
+.toggle-pw {
+    position: absolute;
+    right: 12px;
+    color: #aaa;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color $transition;
+    &:hover { color: $text-light; }
+}
+
+.field-error-msg {
+    color: $error;
+    font-size: 12px;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    &::before {
+        content: '\f071';
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 11px;
+    }
+}
+
+// --- Tuỳ chọn ---
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: $text-light;
+    cursor: pointer;
+
+    input[type="checkbox"] { accent-color: $primary; cursor: pointer; }
+}
+.forgot-link {
+    font-size: 13px;
+    color: $text-light;
+    transition: color $transition;
+    &:hover { color: $primary; }
+}
+
+// --- Nút ---
+.btn-auth {
+    @include btn-base;
+    background: $black;
+    color: $white;
+    margin-bottom: 20px;
+
+    &:hover { background: $primary; color: $black; }
+}
+
+// --- Divider ---
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: $text-faint;
+    font-size: 12px;
+
+    &::before, &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #eee;
+    }
+}
+
+// --- Social ---
+.social-login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.btn-social {
+    padding: 10px;
+    border: 1px solid $border;
+    border-radius: $radius;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+    @include flex-center;
+    gap: 8px;
+    background: $white;
+
+    &.btn-google  { color: #db4437; &:hover { background: #fde8e6; border-color: #db4437; } }
+    &.btn-facebook{ color: #1877f2; &:hover { background: #e7f0fd; border-color: #1877f2; } }
+}
+
+// --- Switch hint ---
+.switch-hint {
+    text-align: center;
+    font-size: 13px;
+    color: $text-muted;
+
+    a { color: $black; font-weight: 700; transition: color $transition; &:hover { color: $primary; } }
+}
+
+// --- Độ mạnh mật khẩu ---
+.pw-strength {
+    height: 4px;
+    background: #eee;
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+.pw-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 2px;
+    transition: width 0.3s, background 0.3s;
+}
+.pw-label { font-size: 11px; font-weight: 600; margin-top: 4px; display: block; }
+
+// --- Agree terms ---
+.agree-terms {
+    margin-bottom: 18px;
+    font-size: 13px;
+    a { color: $black; font-weight: 600; &:hover { color: $primary; } }
+}
+
+// ===== RESPONSIVE =====
+@media (max-width: 768px) {
+    .login-wrapper { grid-template-columns: 1fr; }
+    .login-banner  { display: none; }
+    .login-form-wrap { padding: 30px 24px; }
+}
+@media (max-width: 480px) {
+    .form-row      { grid-template-columns: 1fr; }
+    .social-login  { grid-template-columns: 1fr; }
+}
